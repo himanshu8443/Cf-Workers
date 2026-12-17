@@ -33,7 +33,7 @@ npm run deploy:imdb
 ```
 
 ### API Endpoints & Caching
-- `GET https://meta.1proxy.workers.dev/?url=https://www.imdb.com/title/tt2243973`: Fetches target IMDb movie/show metadata formatted as clean REST API JSON.
+- `GET /?url=https://www.imdb.com/title/tt2243973`: Fetches target IMDb movie/show metadata formatted as clean REST API JSON.
   - **1-Week KV Cache** (`expirationTtl: 7 days`).
   - **Stale-While-Revalidate**: If cache is older than 24 hours (1 day), returns old cache immediately and revalidates in the background (`ctx.waitUntil`).
   - Returns `X-Cache: HIT` / `X-Cache: STALE-REVALIDATING` / `X-Cache: MISS`.
