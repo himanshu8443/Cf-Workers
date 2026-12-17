@@ -37,13 +37,13 @@ npm run deploy:imdb
   - **1-Week KV Cache** (`expirationTtl: 7 days`).
   - **Stale-While-Revalidate**: If cache is older than 24 hours (1 day), returns old cache immediately and revalidates in the background (`ctx.waitUntil`).
   - Returns `X-Cache: HIT` / `X-Cache: STALE-REVALIDATING` / `X-Cache: MISS`.
-- `GET https://meta.1proxy.workers.dev/?url=tt2243973&format=raw_json`: Returns raw Next.js `__NEXT_DATA__` JSON.
-- `GET https://meta.1proxy.workers.dev/?url=tt2243973&format=html`: Returns raw HTML.
-- `GET https://meta.1proxy.workers.dev/`: Returns empty response (200 OK).
-- `GET https://meta.1proxy.workers.dev/cookies`: Retrieves cached cookies from Workers KV.
-- `GET https://meta.1proxy.workers.dev/headers`: Retrieves cached request headers & user agent.
+- `GET /?url=tt2243973&format=raw_json`: Returns raw Next.js `__NEXT_DATA__` JSON.
+- `GET /?url=tt2243973&format=html`: Returns raw HTML.
+- `GET /`: Returns empty response (200 OK).
+- `GET /cookies`: Retrieves cached cookies from Workers KV.
+- `GET /headers`: Retrieves cached request headers & user agent.
 - `POST /refresh` or `GET /refresh`: Runs headless browser, scrapes fresh cookies from IMDb, and updates KV.
-- `GET https://meta.1proxy.workers.dev/health`: Health check and binding status.
+- `GET /health`: Health check and binding status.
 ### Automated 30-Minute Cookie Refresh
 The worker has a Cloudflare Cron Trigger configured:
 ```toml
